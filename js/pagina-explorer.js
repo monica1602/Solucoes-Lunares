@@ -126,7 +126,7 @@ function calcular() {
     const s = series(L, D.ef, int[0], int[1]);
     return { rot, cor, local: { ...L, nome: rotulo(L, int) }, nome: rotulo(L, int), int, s, m: metricas(s, o) };
   });
-  st.res = { itens, o };
+  st.res = { itens, o, pesos: pesos() };
   mapa.pontos = { A: { x: A.x, y: A.y, cor: COR_A }, B: st.modo === 'datas' ? null : { x: B.x, y: B.y, cor: COR_B } };
   $('instante').max = itens[0].s.idx.length - 1;
   if (+$('instante').value > +$('instante').max) $('instante').value = 0;
@@ -270,7 +270,7 @@ function baixarCSV() {
   baixar('lunarsite_series.csv', 'text/csv', linhas.join('\n'));
 }
 function baixarJSON() {
-  const out = { gerado_em: new Date().toISOString(), hipoteses: st.res.o, pesos: pesos(), fontes: [D.config.efemerides.fonte, D.config.mde_web.fonte],
+  const out = { gerado_em: new Date().toISOString(), hipoteses: st.res.o, pesos: st.res.pesos, fontes: [D.config.efemerides.fonte, D.config.mde_web.fonte],
     locais: st.res.itens.map((x) => ({ rotulo: x.rot, nome: x.nome, lat: x.local.lat, lon: x.local.lon, altitude_m: x.local.h0, fonte_horizonte: x.local.fonte, inicio_utc: D.ef.data(x.int[0]).toISOString(), fim_utc: D.ef.data(x.int[1]).toISOString(), indicadores: Object.fromEntries(Object.entries(x.m).filter(([, v]) => typeof v === 'number')) })),
     explicacao: st.res.explicacao, aviso: 'Estimativas geométricas; não são previsões operacionais certificadas.' };
   baixar('lunarsite_resumo.json', 'application/json', JSON.stringify(out, null, 2));
