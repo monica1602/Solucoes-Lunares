@@ -33,7 +33,7 @@ const opcoes = () => ({
 const pesos = () => Object.fromEntries(Object.keys(CRITERIOS).map((k) => [k, +$(`peso-${k}`).value]));
 function intervalo(dataStr) {
   const dur = +$('duracao').value * 24, i0 = D.ef.limitar(D.ef.indice(dataStr + 'T00:00:00Z'));
-  return [i0, D.ef.limitar(i0 + dur)];
+  return [i0, D.ef.limitar(i0 + dur - 1)];
 }
 
 function preencherControles() {
@@ -245,7 +245,7 @@ function buscarDatas() {
   const i0 = a.int[0], i1 = D.ef.limitar(i0 + +$('busca-dias').value * 24 + dur);
   const r = melhoresDatas(a.local, D.ef, i0, i1, dur, st.res.o, { passoBusca: 24, criterio: crit, top: 6 });
   const c = CRITERIOS[crit];
-  $('datas').innerHTML = `<p class="mini">Janelas de ${horas(dur * D.ef.passoH)} para ${esc(a.local.nome)} ordenadas por "${c.nome}" (início a cada 24 h; passo interno de 2 h).</p><table><thead><tr><th>Início</th><th>${c.nome}</th><th>Luz</th><th>Terra</th><th></th></tr></thead><tbody>${r.map((x) => `<tr><td>${dataBR(D.ef.data(x.inicio))}</td><td class="n">${fmt(x.m[crit])} ${c.unidade}</td><td class="n">${fmt(x.m.pctLuz)}%</td><td class="n">${fmt(x.m.pctTerra)}%</td><td><button type="button" class="botao sec pequeno" data-ini="${diaISO(D.ef.data(x.inicio))}">Usar</button></td></tr>`).join('')}</tbody></table>`;
+  $('datas').innerHTML = `<p class="mini">Janelas de ${horas((dur + 1) * D.ef.passoH)} para ${esc(a.local.nome)} ordenadas por "${c.nome}" (início a cada 24 h; passo interno de 2 h).</p><table><thead><tr><th>Início</th><th>${c.nome}</th><th>Luz</th><th>Terra</th><th></th></tr></thead><tbody>${r.map((x) => `<tr><td>${dataBR(D.ef.data(x.inicio))}</td><td class="n">${fmt(x.m[crit])} ${c.unidade}</td><td class="n">${fmt(x.m.pctLuz)}%</td><td class="n">${fmt(x.m.pctTerra)}%</td><td><button type="button" class="botao sec pequeno" data-ini="${diaISO(D.ef.data(x.inicio))}">Usar</button></td></tr>`).join('')}</tbody></table>`;
   $('datas').querySelectorAll('[data-ini]').forEach((b) => b.addEventListener('click', () => { $('data-a').value = b.dataset.ini; calcular(); }));
 }
 
