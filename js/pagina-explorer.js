@@ -31,9 +31,14 @@ const opcoes = () => ({
   area: +$('area').value, eficiencia: +$('efic').value, cargaW: +$('carga').value,
 });
 const pesos = () => Object.fromEntries(Object.keys(CRITERIOS).map((k) => [k, +$(`peso-${k}`).value]));
+let avisos = [];
 function intervalo(dataStr) {
-  const dur = +$('duracao').value * 24, i0 = D.ef.limitar(D.ef.indice(dataStr + 'T00:00:00Z'));
-  return [i0, D.ef.limitar(i0 + dur - 1)];
+  const dur = Math.min(+$('duracao').value * 24, D.ef.n);
+  let i0 = D.ef.indice(dataStr + 'T00:00:00Z');
+  if (!Number.isFinite(i0)) { avisos.push('data inválida: usado o início das efemérides'); i0 = 0; }
+  const ini = Math.max(0, Math.min(i0, D.ef.n - dur));
+  if (ini !== i0 && Number.isFinite(i0)) avisos.push(`início ajustado para ${diaISO(D.ef.data(ini))} para caber na cobertura das efemérides`);
+  return [ini, ini + dur - 1];
 }
 
 function preencherControles() {
@@ -112,7 +117,7 @@ function atualizarCamada() {
 }
 
 function calcular() {
-  status('Calculando…');
+  status('Calculando…'); avisos = [];
   const o = opcoes(), A = localDe('A');
   const B = st.modo === 'datas' ? { ...A, nome: A.nome } : localDe('B');
   const intA = intervalo($('data-a').value), intB = st.modo === 'datas' ? intervalo($('data-b').value) : intA;
@@ -126,7 +131,7 @@ function calcular() {
   $('instante').max = itens[0].s.idx.length - 1;
   if (+$('instante').value > +$('instante').max) $('instante').value = 0;
   resumo(); graficos(); graficosHorizonte(); tabelaRanking(); atualizarCamada(); instante(); atraso();
-  status(`Intervalo ${dataBR(D.ef.data(intA[0]))} → ${dataBR(D.ef.data(intA[1]))}${st.modo === 'datas' ? ` comparado com ${dataBR(D.ef.data(intB[0]))} → ${dataBR(D.ef.data(intB[1]))}` : ''} · passo de 1 h · efemérides JPL Horizons.`);
+  status(`Intervalo ${dataBR(D.ef.data(intA[0]))} → ${dataBR(D.ef.data(intA[1]))}${st.modo === 'datas' ? ` comparado com ${dataBR(D.ef.data(intB[0]))} → ${dataBR(D.ef.data(intB[1]))}` : ''} · passo de 1 h · efemérides JPL Horizons.${avisos.length ? ` Aviso: ${avisos.join('; ')}.` : ''}`);
 }
 
 const LINHAS = [
@@ -230,7 +235,8 @@ function instante() {
 function atraso() {
   if (!st.res) return;
   const a = st.res.itens[0], dias = +$('atraso').value, dur = a.int[1] - a.int[0];
-  const i0 = D.ef.limitar(a.int[0] + dias * 24), i1 = D.ef.limitar(i0 + dur);
+  const i0 = a.int[0] + dias * 24, i1 = i0 + dur;
+  if (i1 > D.ef.n - 1) { st.res.atraso = null; $('atraso-res').innerHTML = `<p class="mini nogo">Com ${dias} dia(s) de atraso a janela termina depois de ${dataBR(D.ef.data(D.ef.n - 1))}, fim das efemérides baixadas; reduza o atraso ou a duração.</p>`; return; }
   const m = metricas(series(a.local, D.ef, i0, i1), st.res.o);
   st.res.atraso = { nome: a.nome, dias, original: a.m, atrasado: m };
   const d = (k, f, s = 1) => { const v = m[k] - a.m[k]; const cls = Math.abs(v) < 1e-6 ? '' : s * v > 0 ? 'go' : 'nogo'; return `<td class="n">${f(a.m[k])}</td><td class="n">${f(m[k])}</td><td class="n ${cls}">${v >= 0 ? '+' : ''}${f(v)}</td>`; };

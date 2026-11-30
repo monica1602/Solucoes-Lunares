@@ -242,8 +242,8 @@ export function melhoresDatas(local, ef, i0, i1, duracaoH, opcoes, { passoBusca 
 
 export function atende(m, req) {
   const falhas = [];
-  if (req.minLuz != null && m.pctLuz < req.minLuz) falhas.push(`luz ${f1(m.pctLuz)}% < ${req.minLuz}%`);
-  if (req.minTerra != null && m.pctTerra < req.minTerra) falhas.push(`Terra ${f1(m.pctTerra)}% < ${req.minTerra}%`);
+  if (req.minLuz != null && !(m.pctLuz >= req.minLuz)) falhas.push(`luz ${f1(m.pctLuz)}% < ${req.minLuz}%`);
+  if (req.minTerra != null && !(m.pctTerra >= req.minTerra)) falhas.push(`Terra ${f1(m.pctTerra)}% < ${req.minTerra}%`);
   if (req.maxSombraH != null && m.maiorSombraH > req.maxSombraH) falhas.push(`sombra ${f0(m.maiorSombraH)} h > ${req.maxSombraH} h`);
   if (req.maxSemComH != null && m.maiorSemComH > req.maxSemComH) falhas.push(`sem Terra ${f0(m.maiorSemComH)} h > ${req.maxSemComH} h`);
   if (req.maxBateriaWh != null && m.bateriaWh > req.maxBateriaWh) falhas.push(`bateria ${f0(m.bateriaWh)} Wh > ${req.maxBateriaWh} Wh`);
