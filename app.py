@@ -90,7 +90,7 @@ with st.sidebar:
     carga = st.number_input("Carga contínua (W)", 0.0, 5000.0, 150.0, 10.0)
 
 i0 = int((pd.Timestamp(d0, tz=timezone.utc) - tempos[0]) / pd.Timedelta(hours=1))
-sl = slice(max(i0, 0), min(i0 + dias * 24 + 1, len(tempos)))
+sl = slice(max(i0, 0), min(i0 + dias * 24, len(tempos)))
 res = {r: calcular(nomes[n], alt, sl, sol, terra, dist, margem, limiar, area, efic, carga) for r, n in (("A", a), ("B", b))}
 
 tab = pd.DataFrame({f"A · {a}": res["A"][0], f"B · {b}": res["B"][0]})
