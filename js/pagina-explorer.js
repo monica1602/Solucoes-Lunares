@@ -24,7 +24,13 @@ function localPersonalizado(x, y, alt) {
 function localDe(rot) {
   const alt = $('altura').value, v = $(rot === 'A' ? 'sel-a' : 'sel-b').value;
   if (v === 'mapa' && st.personalizados[rot]) { const p = st.personalizados[rot]; return localPersonalizado(p.x, p.y, +alt); }
-  return localCandidato(D.locais.find((l) => l.id === v) ?? D.locais[0], alt);
+  let l = D.locais.find((c) => c.id === v);
+  if (!l) {
+    l = D.locais.find((c) => c.id === (rot === 'A' ? 'shackleton' : 'malapert')) ?? D.locais[0];
+    $(rot === 'A' ? 'sel-a' : 'sel-b').value = l.id;
+    if (v === 'mapa') avisos.push(`clique no mapa para escolher o ponto ${rot}; mantido ${l.nome}`);
+  }
+  return localCandidato(l, alt);
 }
 const opcoes = () => ({
   margem: +$('margem').value, limiarLuz: +$('limiar').value, painel: $('painel').value, orientacao: +$('orient').value,
