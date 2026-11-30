@@ -42,7 +42,8 @@ function intervalo(dataStr) {
   const dur = Math.min(+$('duracao').value * 24, D.ef.n);
   let i0 = D.ef.indice(dataStr + 'T00:00:00Z');
   if (!Number.isFinite(i0)) { avisos.push('data inválida: usado o início das efemérides'); i0 = 0; }
-  const ini = Math.max(0, Math.min(i0, D.ef.n - dur));
+  const dia = Math.round(24 / D.ef.passoH), ultimo = D.ef.n - dur - ((D.ef.n - dur) % dia);
+  const ini = Math.max(0, Math.min(i0, ultimo));
   if (ini !== i0 && Number.isFinite(i0)) avisos.push(`início ajustado para ${diaISO(D.ef.data(ini))} para caber na cobertura das efemérides`);
   return [ini, ini + dur - 1];
 }
