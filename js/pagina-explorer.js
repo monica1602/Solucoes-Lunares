@@ -28,7 +28,7 @@ function localDe(rot) {
 }
 const opcoes = () => ({
   margem: +$('margem').value, limiarLuz: +$('limiar').value, painel: $('painel').value, orientacao: +$('orient').value,
-  area: +$('area').value, eficiencia: +$('efic').value, cargaW: +$('carga').value,
+  area: Math.max(0, +$('area').value || 0), eficiencia: Math.min(1, Math.max(0, +$('efic').value || 0)), cargaW: Math.max(0, +$('carga').value || 0),
 });
 const pesos = () => Object.fromEntries(Object.keys(CRITERIOS).map((k) => [k, +$(`peso-${k}`).value]));
 let avisos = [];
