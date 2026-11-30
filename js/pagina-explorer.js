@@ -213,7 +213,7 @@ function graficosHorizonte() {
 
 function tabelaRanking() {
   const alt = $('altura').value, int = st.res.itens[0].int;
-  const itens = D.locais.map((l) => { const L = localCandidato(l, alt), s = series(L, D.ef, int[0], int[1], { passo: 2 }); return { nome: l.nome, id: l.id, local: L, m: metricas(s, st.res.o) }; });
+  const itens = D.locais.map((l) => { const L = localCandidato(l, alt), s = series(L, D.ef, int[0], int[1]); return { nome: l.nome, id: l.id, local: L, m: metricas(s, st.res.o) }; });
   const r = ranking(itens, pesos()); st.res.ranking = r;
   $('tab-ranking').innerHTML = `<thead><tr><th>#</th><th>Local</th><th>Nota</th><th>Luz</th><th>Terra</th><th>Luz + Terra</th><th>Maior sombra</th><th>Maior lacuna sem Terra</th><th>Energia/dia</th><th>Altitude</th></tr></thead><tbody>${r.map((x, k) => `<tr><td class="n">${k + 1}</td><td>${esc(x.nome)}<br><span class="mini">${fmt(x.local.lat, 3)}°, ${fmt(x.local.lon, 2)}°L</span></td><td class="n"><b>${fmt(x.nota, 0)}</b><div class="barra-s"><i style="width:${x.nota}%"></i></div></td><td class="n">${fmt(x.m.pctLuz)}%</td><td class="n">${fmt(x.m.pctTerra)}%</td><td class="n">${fmt(x.m.pctAmbos)}%</td><td class="n">${horas(x.m.maiorSombraH)}</td><td class="n">${horas(x.m.maiorSemComH)}</td><td class="n">${fmt(x.m.energiaDiaWh, 0)} Wh</td><td class="n">${fmt(x.local.h0, 0)} m</td></tr>`).join('')}</tbody>`;
 }
