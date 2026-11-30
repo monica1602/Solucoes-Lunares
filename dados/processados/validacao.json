@@ -1,0 +1,392 @@
+{
+ "geometria": [
+  {
+   "local": "malapert",
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "amostras": 249,
+   "erro_max_az_graus": 0.00019,
+   "erro_max_el_graus": 1e-05,
+   "erro_rms_el_graus": 1e-05
+  },
+  {
+   "local": "malapert",
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "amostras": 249,
+   "erro_max_az_graus": 0.00598,
+   "erro_max_el_graus": 0.00048,
+   "erro_rms_el_graus": 0.00028
+  },
+  {
+   "local": "shackleton_borda",
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "amostras": 249,
+   "erro_max_az_graus": 0.00019,
+   "erro_max_el_graus": 0.0,
+   "erro_rms_el_graus": 0.0
+  },
+  {
+   "local": "shackleton_borda",
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "amostras": 249,
+   "erro_max_az_graus": 0.00594,
+   "erro_max_el_graus": 0.00048,
+   "erro_rms_el_graus": 0.00028
+  }
+ ],
+ "referencia_testes": [
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2160,
+   "az": 267.229079765,
+   "el": -0.765982276
+  },
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2280,
+   "az": 206.303918926,
+   "el": -4.267826927
+  },
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2400,
+   "az": 145.101606064,
+   "el": -4.058237939
+  },
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2520,
+   "az": 84.193183702,
+   "el": -0.473425468
+  },
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2640,
+   "az": 23.453778335,
+   "el": 2.65706406
+  },
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2760,
+   "az": 322.640984776,
+   "el": 2.032763872
+  },
+  {
+   "alvo": "sol",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2880,
+   "az": 261.875644596,
+   "el": -1.809201139
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2160,
+   "az": 5.702165221,
+   "el": -2.252302268
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2280,
+   "az": 359.139145591,
+   "el": 3.502448982
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2400,
+   "az": 356.028305006,
+   "el": 9.648830848
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2520,
+   "az": 358.591013146,
+   "el": 8.94917444
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2640,
+   "az": 4.298446067,
+   "el": 1.282958934
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2760,
+   "az": 6.967797129,
+   "el": -2.966041091
+  },
+  {
+   "alvo": "terra",
+   "lat": -85.98,
+   "lon": 358.33,
+   "indice": 2880,
+   "az": 2.1262313,
+   "el": 0.553360352
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2160,
+   "az": 43.509852013,
+   "el": -0.171040428
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2280,
+   "az": 342.558468273,
+   "el": -0.137883264
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2400,
+   "az": 281.534853654,
+   "el": -0.648833243
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2520,
+   "az": 220.577136939,
+   "el": -1.296430399
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2640,
+   "az": 159.756779531,
+   "el": -1.547401831
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2760,
+   "az": 98.978090014,
+   "el": -1.249292139
+  },
+  {
+   "alvo": "sol",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2880,
+   "az": 38.093796194,
+   "el": -0.804347874
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2160,
+   "az": 142.023328437,
+   "el": -6.684491777
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2280,
+   "az": 135.467844342,
+   "el": -0.909613873
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2400,
+   "az": 132.437342909,
+   "el": 5.264832258
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2520,
+   "az": 134.967522729,
+   "el": 4.539378008
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2640,
+   "az": 140.614559557,
+   "el": -3.150538709
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2760,
+   "az": 143.298188351,
+   "el": -7.395501997
+  },
+  {
+   "alvo": "terra",
+   "lat": -89.45,
+   "lon": 222.0,
+   "indice": 2880,
+   "az": 138.437558606,
+   "el": -3.874917868
+  }
+ ],
+ "resolucao_mde": [
+  {
+   "local": "shackleton",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.421,
+   "dif_mde_web_media": -0.013
+  },
+  {
+   "local": "shackleton",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.161,
+   "dif_mde_web_media": 0.091
+  },
+  {
+   "local": "conexao",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.148,
+   "dif_mde_web_media": 0.034
+  },
+  {
+   "local": "conexao",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.082,
+   "dif_mde_web_media": -0.003
+  },
+  {
+   "local": "degerlache",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.851,
+   "dif_mde_web_media": -0.441
+  },
+  {
+   "local": "degerlache",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.198,
+   "dif_mde_web_media": -0.037
+  },
+  {
+   "local": "shoemaker",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.351,
+   "dif_mde_web_media": 0.105
+  },
+  {
+   "local": "shoemaker",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.077,
+   "dif_mde_web_media": 0.005
+  },
+  {
+   "local": "haworth",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.029,
+   "dif_mde_web_media": 0.015
+  },
+  {
+   "local": "haworth",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.028,
+   "dif_mde_web_media": 0.015
+  },
+  {
+   "local": "faustini",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 1.129,
+   "dif_mde_web_media": 0.658
+  },
+  {
+   "local": "faustini",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.864,
+   "dif_mde_web_media": 0.485
+  },
+  {
+   "local": "nobile",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.828,
+   "dif_mde_web_media": -0.294
+  },
+  {
+   "local": "nobile",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.167,
+   "dif_mde_web_media": -0.003
+  },
+  {
+   "local": "slater",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.363,
+   "dif_mde_web_media": 0.137
+  },
+  {
+   "local": "slater",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.136,
+   "dif_mde_web_media": 0.068
+  },
+  {
+   "local": "malapert",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.962,
+   "dif_mde_web_media": -0.008
+  },
+  {
+   "local": "malapert",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.397,
+   "dif_mde_web_media": 0.121
+  },
+  {
+   "local": "mouton",
+   "altura_obs": "2",
+   "dif_mde_web_rms": 0.836,
+   "dif_mde_web_media": 0.131
+  },
+  {
+   "local": "mouton",
+   "altura_obs": "10",
+   "dif_mde_web_rms": 0.65,
+   "dif_mde_web_media": 0.287
+  }
+ ]
+}

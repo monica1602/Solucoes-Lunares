@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados e validação – Soluções Lunares</title>
+<meta name="description" content="Soluções Lunares: planejamento de locais de pouso no polo sul lunar com iluminação, visibilidade da Terra e energia calculadas a partir de LOLA e JPL Horizons.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/layout.js" defer></script>
+<script type="module" src="js/pagina-dados.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Fontes oficiais</span>
+    <h1>Dados e validação</h1>
+    <p class="sub">Todas as entradas vêm de arquivos e APIs públicas, baixados por <code>analise/coletar.py</code> e processados por <code>analise/preparar.py</code>. Nada aqui é simulado: os resultados derivados (horizontes, iluminação, energia) são cálculos geométricos sobre esses dados.</p>
+  </section>
+  <h2>Fontes</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Fonte</th><th>Instituição</th><th>O que usamos</th><th>Formato / acesso</th><th>Limitações</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://pds-geosciences.wustl.edu/missions/lro/lola.htm" target="_blank" rel="noopener">LOLA GDR polar</a> (LDEM_75S_240M e LDEM_85S_40M)</td><td>NASA LRO / PDS Geosciences Node</td><td>Altitude em relação à esfera de 1 737,4 km, projeção estereográfica polar sul</td><td>IMG binário 16 bits + rótulo PDS3, download direto</td><td>40 m só até 85°S; interpolação entre trilhas do altímetro; erro vertical de metros</td></tr>
+      <tr><td><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a></td><td>NASA JPL – Solar System Dynamics</td><td>Pontos subsolar e sub-Terra selenográficos, distâncias (efemérides DE441), passo de 1 h</td><td>API REST <code>horizons.api</code> (texto/CSV)</td><td>Baixamos 2026-12 a 2029-01; geometria, não sinais de rádio</td></tr>
+      <tr><td><a href="https://planetarynames.wr.usgs.gov/" target="_blank" rel="noopener">Gazetteer of Planetary Nomenclature</a></td><td>IAU / USGS Astrogeology</td><td>Nomes e coordenadas centrais das feições ao sul de 84°S</td><td>Shapefile de pontos centrais</td><td>Coordenada central da feição, não do local de pouso</td></tr>
+      <tr><td><a href="https://science.nasa.gov/mission/lro/" target="_blank" rel="noopener">Lunar Reconnaissance Orbiter</a></td><td>NASA GSFC</td><td>Contexto da missão que produziu o LOLA</td><td>—</td><td>—</td></tr>
+      <tr><td><a href="https://trek.nasa.gov/moon/" target="_blank" rel="noopener">Moon Trek</a> e <a href="https://quickmap.lroc.asu.edu/" target="_blank" rel="noopener">LROC QuickMap</a></td><td>NASA JPL / ASU</td><td>Referência visual para conferir os locais (não usados no cálculo)</td><td>Visualizadores web</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Validação da geometria contra o Horizons topocêntrico</h2>
+  <p>Pedimos ao Horizons o azimute e a elevação aparentes do Sol e da Terra vistos de dois pontos da superfície lunar (borda de Shackleton e Malapert), a cada 3 h em março de 2027, e comparamos com o nosso cálculo a partir das efemérides geocêntricas.</p>
+  <div class="tabela-rolagem"><table id="tab-val"></table></div>
+  <h2>Efeito da resolução do relevo</h2>
+  <p>Diferença entre o horizonte calculado com o MDE de 720 m (usado no navegador para pontos clicados) e o horizonte de alta resolução (LOLA 40 m + 240 m) dos locais candidatos. Valores negativos indicam que o MDE grosseiro <b>subestima</b> o relevo.</p>
+  <div class="tabela-rolagem"><table id="tab-res"></table></div>
+  <h2>Locais candidatos</h2>
+  <div class="tabela-rolagem"><table id="tab-locais"></table></div>
+  <h2>Arquivos processados</h2>
+  <div class="tabela-rolagem"><table id="tab-arquivos"></table></div>
+</main>
+</body>
+</html>

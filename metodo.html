@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método – Soluções Lunares</title>
+<meta name="description" content="Soluções Lunares: planejamento de locais de pouso no polo sul lunar com iluminação, visibilidade da Terra e energia calculadas a partir de LOLA e JPL Horizons.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/layout.js" defer></script>
+
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Modelagem</span>
+    <h1>Método científico</h1>
+    <p class="sub">Como cada indicador é calculado, quais hipóteses foram feitas e onde estão as incertezas. O mesmo modelo existe em Python (<code>analise/modelo.py</code>, usado para preparar os dados e validar) e em JavaScript (<code>js/motor.js</code>, usado no navegador).</p>
+  </section>
+  <h2>1. Posição do Sol e da Terra</h2>
+  <p>O JPL Horizons fornece, a cada hora, as coordenadas selenográficas (referencial <code>MOON_ME</code>, longitude leste) do ponto subsolar e do ponto sub-Terra e as distâncias, para a Lua vista do geocentro (quantidades 14, 15, 19 e 20; efemérides DE441). Com elas montamos os vetores do Sol e da Terra no referencial fixo da Lua. Para um observador na latitude φ, longitude λ e altura h acima da esfera de raio R = 1 737,4 km:</p>
+  <div class="formula">p = (R + h_solo + h_obs) · û(φ, λ) &nbsp;&nbsp; v = alvo − p &nbsp;&nbsp; az = atan2(v·ê, v·n̂) &nbsp;&nbsp; el = atan2(v·ẑ, √((v·ê)² + (v·n̂)²))</div>
+  <p>ê, n̂ e ẑ são os vetores leste, norte e zênite locais. A diferença de paralaxe entre o centro da Terra e o geocentro usado pelo Horizons é desprezível para a Terra vista da Lua (~0,005°). O resultado foi validado contra o Horizons <b>topocêntrico</b> (observador na superfície lunar) — veja <a href="dados.html">Dados e validação</a>.</p>
+  <h2>2. Horizonte topográfico</h2>
+  <ol class="passos">
+    <li>Para cada azimute (720 direções nos locais candidatos, 360 nos pontos clicados, 120 na grade do mapa), caminhamos sobre o relevo LOLA em passos crescentes (de meio pixel até 2% da distância) até 200 km.</li>
+    <li>Em cada passo, o ângulo aparente do terreno considera a curvatura da Lua: <span class="formula" style="display:inline-block;font-size:1rem;padding:.2rem .5rem">α = atan2((R + h)·cos θ − (R + h₀ + h_obs), (R + h)·sin θ)</span>, com θ = d / R.</li>
+    <li>O horizonte é o maior α encontrado. Guardamos também a distância do obstáculo, usada nas explicações.</li>
+    <li>Nos locais candidatos usamos o LOLA de <b>40 m/pixel até 25 km</b> e o de <b>240 m/pixel até 200 km</b>. Pontos clicados no mapa usam um MDE de 720 m carregado no navegador.</li>
+  </ol>
+  <h2>3. Iluminação</h2>
+  <p>O Sol não é um ponto: seu raio angular é 0,2666° a 1 UA (escalado pela distância real). A fração visível do disco, com u = (el_Sol − el_horizonte) / raio limitado a [−1, 1], é a área do segmento circular:</p>
+  <div class="formula">f = [acos(−u) + u·√(1 − u²)] / π</div>
+  <p>Um instante conta como “iluminado” quando f ≥ limiar (50% por padrão). Calculamos o percentual do tempo iluminado, a fração média do disco, o maior período de luz, a maior sombra contínua e o número de sombras.</p>
+  <h2>4. Visibilidade da Terra (comunicação direta)</h2>
+  <p>A Terra é considerada visível quando sua elevação supera o horizonte na mesma direção mais uma <b>margem</b> configurável (1° por padrão), que representa o feixe da antena e a incerteza do relevo. Isso indica apenas <b>linha de visada geométrica</b>; um enlace real depende também da antena, da potência, da taxa de dados e da disponibilidade da Deep Space Network.</p>
+  <h2>5. Energia e bateria</h2>
+  <div class="formula">P = 1361 W/m² / d² · A · η · f · g(el, az)</div>
+  <p>d é a distância Sol–Lua em UA, A a área, η a eficiência e g o fator geométrico do painel: cos(el) para painel vertical com rastreio em azimute (padrão para o polo, onde o Sol é rasante), cos(el)·max(0, cos(az − orientação)) para painel vertical fixo e sin(el) para painel horizontal. A bateria mínima é a maior queda do saldo acumulado (P − carga) ao longo do intervalo. Não há poeira, temperatura, degradação nem eficiência de conversão — é um <b>limite superior</b> da energia disponível.</p>
+  <h2>6. Ranking, explicações e incerteza</h2>
+  <ul>
+    <li><b>Nota ponderada:</b> cada critério é normalizado entre o pior e o melhor do grupo comparado (invertido quando menor é melhor) e somado com os pesos do usuário. A nota é relativa ao grupo, não absoluta.</li>
+    <li><b>Explicação:</b> identificamos o setor de 30° de azimute em que o Sol (ou a Terra) passa mais horas abaixo do relevo e reportamos a altura angular e a distância do obstáculo nesse setor, além da diferença de altitude entre os locais.</li>
+    <li><b>Incerteza:</b> recalculamos tudo deslocando o horizonte inteiro em ±0,3°, ordem de grandeza combinada do erro de altitude do LOLA e da resolução do MDE perto do observador.</li>
+    <li><b>Seleção dos candidatos:</b> para cada feição do Gazetteer IAU, buscamos numa vizinhança (750 m → 240 m → 40 m) o ponto com maior iluminação média em 2026–2028, mantendo os candidatos a ≥ 15 km uns dos outros.</li>
+  </ul>
+  <h2>7. Limitações</h2>
+  <div class="aviso-box"><ul style="margin:.2rem 0">
+    <li>Relevo menor que a resolução do MDE (rochas, pequenas cristas a menos de ~100 m) pode criar sombras não previstas; o efeito é maior para observadores a 2 m.</li>
+    <li>Sem refração (a Lua não tem atmosfera) e sem sombras de estruturas do próprio módulo.</li>
+    <li>Efemérides disponíveis de 1/12/2026 a 1/1/2029, em passos de 1 hora; eventos mais curtos que 1 h não são resolvidos.</li>
+    <li>Ranking depende dos pesos; não existe “melhor local” sem definir os objetivos da missão.</li>
+    <li>Não substitui ferramentas operacionais de planejamento nem as análises oficiais das agências.</li>
+  </ul></div>
+</main>
+</body>
+</html>

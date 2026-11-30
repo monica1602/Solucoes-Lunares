@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação – Soluções Lunares</title>
+<meta name="description" content="Soluções Lunares: planejamento de locais de pouso no polo sul lunar com iluminação, visibilidade da Terra e energia calculadas a partir de LOLA e JPL Horizons.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/layout.js" defer></script>
+
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Roteiro de 5 minutos para os avaliadores</span>
+    <h1>Apresentação: LunarSite Explorer</h1>
+  </section>
+  <section class="slide"><span class="tempo">0:00 – 0:30 · Problema</span><h2>Luz e Terra no limite do horizonte</h2><p>No polo sul lunar o Sol circula rente ao horizonte (elevação máxima ~1,5° mais a distância angular ao polo) e a Terra sobe e desce com a libração. Crateras e maciços a dezenas de quilômetros decidem se um módulo tem energia e comunicação. As ferramentas existentes são poderosas, mas exigem especialistas e não comparam cenários lado a lado.</p></section>
+  <section class="slide"><span class="tempo">0:30 – 1:00 · Por que importa</span><h2>O destino da Artemis</h2><p>As regiões candidatas a pouso tripulado ficam perto do polo sul, onde há gelo nas crateras permanentemente sombreadas e picos quase sempre iluminados. Escolher o ponto certo dentro de poucos quilômetros muda dias de sombra para horas.</p></section>
+  <section class="slide"><span class="tempo">1:00 – 1:30 · Solução</span><h2>Comparar, explicar, replanejar</h2><p>O LunarSite Explorer compara dois locais ou duas datas, mostra os indicadores de luz, comunicação e energia, explica em português qual relevo bloqueia o Sol ou a Terra e estima o efeito de atrasos e da incerteza do terreno.</p></section>
+  <section class="slide"><span class="tempo">1:30 – 3:30 · Demonstração</span><h2>Ao vivo</h2><ol class="passos"><li>Abrir o <a href="explorer.html?a=shackleton&b=malapert&data=2027-03-01">Explorer com Shackleton × Malapert em março de 2027</a>.</li><li>Mostrar o vencedor, a explicação e o panorama do horizonte.</li><li>Arrastar o instante e ver as setas do Sol e da Terra no mapa.</li><li>Mudar a data para outubro de 2027 e ver o resultado mudar.</li><li>Em “Planejar datas”, simular 5 dias de atraso e buscar a melhor janela.</li><li>Perguntar ao assistente: “qual local tem a maior janela de comunicação?”.</li></ol></section>
+  <section class="slide"><span class="tempo">3:30 – 4:15 · Dados e confiança</span><h2>Dados reais, validação explícita</h2><p>Topografia LOLA (40 m e 240 m), efemérides JPL Horizons a cada hora por dois anos e nomes do Gazetteer IAU. A geometria do Sol e da Terra difere menos de 0,001° em elevação do Horizons topocêntrico. Limitações aparecem na própria interface: visibilidade da Terra não é enlace garantido; iluminação não é energia gerada.</p></section>
+  <section class="slide"><span class="tempo">4:15 – 5:00 · Próximos passos</span><h2>Para onde vai</h2><ul><li>Relevo de maior resolução (LOLA 5 m, NAC DTMs) perto dos locais.</li><li>Modelo de enlace (antena, potência, DSN) e de temperatura.</li><li>Rotas de rover que maximizam luz e comunicação.</li><li>Efemérides sob demanda via API e janelas de várias décadas.</li></ul><p><a class="botao" href="explorer.html">Abrir o LunarSite Explorer</a></p></section>
+</main>
+</body>
+</html>

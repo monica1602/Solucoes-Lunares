@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 soluções – Soluções Lunares</title>
+<meta name="description" content="Soluções Lunares: planejamento de locais de pouso no polo sul lunar com iluminação, visibilidade da Terra e energia calculadas a partir de LOLA e JPL Horizons.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/layout.js" defer></script>
+
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Geração de ideias</span>
+    <h1>10 soluções para o desafio</h1>
+    <p class="sub">Dez caminhos possíveis para ajudar equipes a escolher locais e datas de pouso no polo sul lunar. Cada um foi avaliado por impacto, uso de dados reais, viabilidade em 48 horas e originalidade. A solução escolhida para o MVP foi a <b>9 + 1: comparação de cenários integrada (LunarSite Explorer)</b>.</p>
+  </section>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>#</th><th>Solução</th><th>O que faz</th><th>Dados reais</th><th>Impacto</th><th>Viabilidade 48 h</th><th>Originalidade</th><th>Neste site</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><b>Dashboard de planejamento de pousos</b></td><td>Painel único com Sol, Terra, energia e restrições de um local e intervalo.</td><td>LOLA, Horizons</td><td class="n n4">4</td><td class="n n5">5</td><td class="n n3">3</td><td>Aba “Resumo e porquê”</td></tr>
+      <tr><td class="n">2</td><td><b>Mapa geoespacial de candidatos</b></td><td>Mapa polar com relevo e camadas de iluminação e visibilidade da Terra para clicar e comparar.</td><td>LOLA 240 m, grade de horizontes</td><td class="n n4">4</td><td class="n n4">4</td><td class="n n3">3</td><td>Mapa do Explorer</td></tr>
+      <tr><td class="n">3</td><td><b>Simulador 3D de iluminação</b></td><td>Cena 3D do terreno com o Sol e a Terra se movendo e sombras renderizadas.</td><td>LOLA, Horizons</td><td class="n n4">4</td><td class="n n2">2</td><td class="n n4">4</td><td>Adiado (panorama 2D do horizonte)</td></tr>
+      <tr><td class="n">4</td><td><b>Recomendação de locais</b></td><td>Ranking explicável dos candidatos por critérios ponderados.</td><td>Indicadores derivados</td><td class="n n5">5</td><td class="n n4">4</td><td class="n n3">3</td><td>Aba “Ranking de locais”</td></tr>
+      <tr><td class="n">5</td><td><b>Análise temporal de janelas</b></td><td>Linha do tempo de luz, sombra e visada da Terra; busca das melhores datas.</td><td>Horizons horário</td><td class="n n5">5</td><td class="n n4">4</td><td class="n n3">3</td><td>Gráficos e “Planejar datas”</td></tr>
+      <tr><td class="n">6</td><td><b>Assistente de IA</b></td><td>Perguntas em linguagem natural respondidas a partir dos cálculos.</td><td>Indicadores derivados</td><td class="n n3">3</td><td class="n n4">4</td><td class="n n4">4</td><td>Assistente por regras (sem LLM)</td></tr>
+      <tr><td class="n">7</td><td><b>App educacional do polo sul</b></td><td>Explica por que o Sol fica rasante e a Terra oscila com a libração.</td><td>LOLA, Horizons</td><td class="n n3">3</td><td class="n n5">5</td><td class="n n3">3</td><td>Páginas Método e Apresentação</td></tr>
+      <tr><td class="n">8</td><td><b>Análise de riscos de iluminação/comunicação</b></td><td>Maior sombra, maior lacuna sem Terra, bateria mínima, requisitos não atendidos e sensibilidade ao terreno.</td><td>Indicadores derivados</td><td class="n n5">5</td><td class="n n4">4</td><td class="n n4">4</td><td>Requisitos e incerteza ±0,3°</td></tr>
+      <tr class="sel"><td class="n">9</td><td><b>Comparação de cenários e replanejamento</b></td><td>A × B (locais ou datas), atraso de missão e explicação automática das diferenças.</td><td>LOLA, Horizons</td><td class="n n5">5</td><td class="n n4">4</td><td class="n n5">5</td><td><b>Núcleo do LunarSite Explorer</b></td></tr>
+      <tr class="sel"><td class="n">10</td><td><b>Plataforma integrada</b></td><td>Combina 1, 2, 4, 5, 6, 8 e 9 numa única ferramenta.</td><td>Todos</td><td class="n n5">5</td><td class="n n3">3</td><td class="n n4">4</td><td><b>Este site</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="mini">Notas de 1 (baixa) a 5 (alta), atribuídas pela equipe como critério de priorização, não medidas.</p>
+  <h2>Por que a solução 9 + 10</h2>
+  <div class="grade g2">
+    <div class="cartao"><h3>Resolve o problema central</h3><p>Equipes precisam decidir rapidamente entre poucos candidatos e poucas datas. Comparar A × B com explicação objetiva (qual relevo, em que direção, quantas horas) é mais útil do que um mapa genérico.</p></div>
+    <div class="cartao"><h3>Usa dados reais em todo o cálculo</h3><p>Cada número sai de LOLA e do JPL Horizons; o horizonte é recalculado no navegador para qualquer ponto clicado.</p></div>
+    <div class="cartao"><h3>É demonstrável em 3 minutos</h3><p>Escolher dois locais, mudar a data, ver o vencedor trocar e entender o porquê — sem instalar nada.</p></div>
+    <div class="cartao"><h3>Riscos</h3><p>Resolução do relevo perto do observador, ausência de modelo de enlace e de modelo térmico, e janela de efemérides limitada a 2026–2028. Todos indicados na interface.</p></div>
+  </div>
+  <p><a class="botao" href="explorer.html">Abrir o LunarSite Explorer</a></p>
+</main>
+</body>
+</html>

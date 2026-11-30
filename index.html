@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início – Soluções Lunares</title>
+<meta name="description" content="Soluções Lunares: planejamento de locais de pouso no polo sul lunar com iluminação, visibilidade da Terra e energia calculadas a partir de LOLA e JPL Horizons.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/layout.js" defer></script>
+<script type="module" src="js/pagina-inicio.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">NASA Space Apps Challenge 2026</span><span class="selo lua">Desafio 11 · Navegador de Locais de Pouso Lunar</span>
+    <h1>Onde e quando pousar no polo sul da Lua?</h1>
+    <p class="sub">No polo sul lunar o Sol nunca sobe mais que ~1,5° acima do horizonte e a Terra fica rente ao relevo. Uma diferença de poucas centenas de metros de altitude decide se um módulo terá luz e linha de visada com a Terra ou dias de escuridão e silêncio. Este site transforma topografia real (LOLA/LRO) e efemérides reais (JPL Horizons) em comparações claras entre locais e datas.</p>
+    <p><a class="botao" href="explorer.html">Abrir o LunarSite Explorer</a> <a class="botao sec" href="solucoes.html">Ver as 10 soluções</a></p>
+  </section>
+  <div class="indicadores" id="indicadores"></div>
+  <h2>O que o LunarSite Explorer faz</h2>
+  <div class="grade g3">
+    <div class="cartao"><h3>Compara dois locais ou duas datas</h3><p>Escolha entre 10 locais candidatos (bordas de Shackleton, de Gerlache, Malapert, Mouton…) ou clique em qualquer ponto do mapa. Compare A × B no mesmo intervalo ou o mesmo local em duas datas.</p></div>
+    <div class="cartao"><h3>Calcula Sol, Terra e relevo</h3><p>Azimute e elevação do Sol e da Terra a cada hora (2026–2028), comparados com o horizonte topográfico de 360° calculado sobre o relevo LOLA até 200 km de distância.</p></div>
+    <div class="cartao"><h3>Explica o porquê</h3><p>Mostra qual relevo, em que direção e a que distância bloqueia o Sol ou a Terra, como os pesos dos critérios formam a nota e quanto o resultado muda se o terreno tiver ±0,3° de erro.</p></div>
+    <div class="cartao"><h3>Energia e bateria</h3><p>Converte a fração visível do disco solar em potência de um painel hipotético (tipo, área e eficiência configuráveis) e estima a bateria mínima para uma carga contínua.</p></div>
+    <div class="cartao"><h3>Planeja datas e atrasos</h3><p>Busca as melhores datas de início para uma janela de operação e mostra o efeito de um atraso de 1 a 30 dias na iluminação e na comunicação.</p></div>
+    <div class="cartao"><h3>Assistente transparente</h3><p>Responde perguntas como “qual local tem a maior janela de comunicação?” usando apenas os números calculados na página — sem inventar dados.</p></div>
+  </div>
+  <h2>Exemplos rápidos</h2>
+  <div class="grade g3" id="exemplos"></div>
+  <h2>Dados reais, resultados estimados</h2>
+  <div class="grade g2">
+    <div class="cartao"><h3>Reais (baixados das fontes oficiais)</h3><ul><li>Topografia LOLA (LRO) polar, 240 m e 40 m por pixel – PDS Geosciences Node.</li><li>Posições do Sol e da Terra vistas da Lua (DE441) – JPL Horizons API.</li><li>Nomes e coordenadas das feições – Gazetteer of Planetary Nomenclature (IAU/USGS).</li></ul></div>
+    <div class="cartao"><h3>Derivados / estimados neste projeto</h3><ul><li>Horizontes topográficos, fração do disco solar e visibilidade da Terra (geometria).</li><li>Energia e bateria (painel hipotético, sem poeira, temperatura ou degradação).</li><li>Notas e rankings (dependem dos pesos escolhidos).</li></ul><p class="mini">Visibilidade da Terra não garante comunicação: antenas, potência e agenda das estações terrestres não estão modeladas.</p></div>
+  </div>
+</main>
+</body>
+</html>
