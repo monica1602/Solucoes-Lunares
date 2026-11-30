@@ -1,0 +1,39 @@
+{
+ "gerado_em": "2026-11-30T19:49:29+00:00",
+ "efemerides": {
+  "inicio_utc": "2026-12-01T00:00:00+00:00",
+  "passo_h": 1.0,
+  "n": 18289,
+  "colunas": [
+   "sol_lon",
+   "sol_lat",
+   "sol_dist_ua",
+   "terra_lon",
+   "terra_lat",
+   "terra_dist_km"
+  ],
+  "fonte": "JPL Horizons (DE441), Lua vista do geocentro, quantidades 14, 15, 19 e 20, referencial MOON_ME"
+ },
+ "mde_web": {
+  "n": 1050,
+  "escala_m": 720.0,
+  "centro_px": 524.5,
+  "fonte": "LOLA LDEM_75S_240M (PDS), média em blocos de 3x3"
+ },
+ "grade": {
+  "n": 114,
+  "passo_km": 3.0,
+  "naz": 120,
+  "min": -5.0,
+  "passo": 0.1,
+  "altura_obs_m": 2.0,
+  "fonte": "horizonte calculado sobre LOLA 240 m, alcance 200 km"
+ },
+ "relevo": {
+  "meia_largura_km": 171.0,
+  "fonte": "LOLA LDEM_75S_240M, sombreamento azimute 315°"
+ },
+ "dominio_km": 171.0,
+ "r_lua_m": 1737400.0,
+ "raio_sol_1ua_graus": 0.26656
+}

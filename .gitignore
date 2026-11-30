@@ -1,0 +1,7 @@
+dados/brutos/*.img
+dados/brutos/*.lbl
+__pycache__/
+*.pyc
+node_modules/
+.streamlit/secrets.toml
+.pytest_cache/

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LunarSite Explorer – Soluções Lunares</title>
+<meta name="description" content="Compare dois locais ou duas datas no polo sul lunar: iluminação solar, visibilidade da Terra e energia estimada a partir de LOLA e JPL Horizons.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
+<script src="js/layout.js" defer></script>
+<script type="module" src="js/pagina-explorer.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo sol">Iluminação</span><span class="selo terra">Comunicação direta</span><span class="selo lua">LOLA + JPL Horizons</span>
+    <h1>LunarSite Explorer</h1>
+    <p class="sub">Escolha dois pontos do polo sul lunar (ou o mesmo ponto em duas datas), defina o intervalo e os critérios e veja <b>qual é melhor e por quê</b>: quanto tempo há de Sol, quando a Terra fica acima do relevo, quanta energia um painel hipotético produziria e quanto os resultados mudam com a incerteza do terreno.</p>
+  </section>
+  <p class="status-calc" id="status" role="status">Carregando dados (≈ 6 MB)…</p>
+
+  <div class="layout-app">
+    <aside class="painel-lateral" aria-label="Parâmetros da comparação">
+      <h3 style="margin-top:0">1. O que comparar</h3>
+      <div class="alternar" role="group" aria-label="Modo de comparação">
+        <button type="button" id="modo-locais" aria-pressed="true">Dois locais</button>
+        <button type="button" id="modo-datas" class="lua" aria-pressed="false">Duas datas</button>
+      </div>
+      <label for="sel-a"><b class="cor-a">Local A</b></label>
+      <select id="sel-a"></select>
+      <div id="bloco-b">
+        <label for="sel-b"><b class="cor-b">Local B</b></label>
+        <select id="sel-b"></select>
+      </div>
+      <p class="mini">Clique no mapa para mover o ponto A; <b>Shift + clique</b> (ou o seletor abaixo) para o B.</p>
+      <div class="alternar" role="group" aria-label="Próximo clique no mapa define">
+        <button type="button" id="clique-a" aria-pressed="true">Clique → A</button>
+        <button type="button" id="clique-b" aria-pressed="false">Clique → B</button>
+      </div>
+
+      <h3>2. Quando</h3>
+      <label for="data-a">Início <span id="rot-data-a">(A e B)</span></label>
+      <input type="date" id="data-a">
+      <div id="bloco-data-b" hidden>
+        <label for="data-b">Início da data B</label>
+        <input type="date" id="data-b">
+      </div>
+      <label for="duracao">Duração: <output id="out-duracao"></output></label>
+      <input type="range" id="duracao" min="1" max="180" step="1" value="30">
+
+      <h3>3. Hipóteses</h3>
+      <label for="altura">Altura do sensor / painel</label>
+      <select id="altura"><option value="2">2 m (módulo, rover)</option><option value="10">10 m (mastro)</option></select>
+      <label for="margem">Margem mínima da Terra acima do relevo: <output id="out-margem"></output></label>
+      <input type="range" id="margem" min="0" max="5" step="0.5" value="1">
+      <label for="limiar">Considerar "iluminado" com disco solar ≥ <output id="out-limiar"></output></label>
+      <input type="range" id="limiar" min="0.05" max="1" step="0.05" value="0.5">
+      <details>
+        <summary>Painel e carga (energia)</summary>
+        <label for="painel">Tipo de painel</label>
+        <select id="painel"></select>
+        <div id="bloco-orient" hidden><label for="orient">Orientação do painel fixo (azimute °)</label><input type="number" id="orient" value="0" min="0" max="359"></div>
+        <div class="duas">
+          <div><label for="area">Área (m²)</label><input type="number" id="area" value="4" min="0.5" step="0.5"></div>
+          <div><label for="efic">Eficiência</label><input type="number" id="efic" value="0.28" min="0.05" max="0.45" step="0.01"></div>
+        </div>
+        <label for="carga">Carga contínua (W)</label><input type="number" id="carga" value="150" min="0" step="10">
+      </details>
+      <details>
+        <summary>Pesos dos critérios</summary>
+        <div id="pesos"></div>
+      </details>
+      <details>
+        <summary>Requisitos da missão</summary>
+        <div class="duas">
+          <div><label for="req-luz">Luz mínima (%)</label><input type="number" id="req-luz" value="60" min="0" max="100"></div>
+          <div><label for="req-terra">Terra mínima (%)</label><input type="number" id="req-terra" value="40" min="0" max="100"></div>
+          <div><label for="req-sombra">Sombra máx. (h)</label><input type="number" id="req-sombra" value="120" min="0"></div>
+          <div><label for="req-semcom">Sem Terra máx. (h)</label><input type="number" id="req-semcom" value="240" min="0"></div>
+        </div>
+      </details>
+      <label for="camada">Camada do mapa</label>
+      <select id="camada"></select>
+      <p style="margin-top:1rem"><button type="button" class="botao" id="calcular">Comparar</button></p>
+    </aside>
+
+    <div>
+      <div id="mapa"></div>
+      <div class="mapa-info" id="mapa-info">Passe o mouse sobre o mapa para ver latitude, longitude e altitude.</div>
+      <div class="legenda-barra" id="legenda"></div>
+      <div class="relogio cartao" style="margin-top:.6rem">
+        <label for="instante" style="margin:0">Instante</label>
+        <input type="range" id="instante" min="0" max="0" value="0">
+        <span id="out-instante" class="mini"></span>
+      </div>
+      <div class="comparacao" id="agora" style="margin-top:.6rem"></div>
+
+      <div class="abas" role="tablist" aria-label="Resultados">
+        <button role="tab" aria-selected="true" data-aba="resumo">Resumo e porquê</button>
+        <button role="tab" aria-selected="false" data-aba="graficos">Gráficos</button>
+        <button role="tab" aria-selected="false" data-aba="horizonte">Horizonte</button>
+        <button role="tab" aria-selected="false" data-aba="ranking">Ranking de locais</button>
+        <button role="tab" aria-selected="false" data-aba="planejar">Planejar datas</button>
+        <button role="tab" aria-selected="false" data-aba="assistente">Assistente</button>
+      </div>
+
+      <section data-painel="resumo">
+        <div class="tabela-rolagem"><table class="tab-comp" id="tab-comp"></table></div>
+        <h3>Por que um é melhor que o outro</h3>
+        <ul class="explicacao" id="explicacao"></ul>
+        <div class="comparacao" id="requisitos"></div>
+        <h3>Sensibilidade ao terreno (horizonte ± 0,3°)</h3>
+        <div id="incerteza" class="mini"></div>
+        <p><button type="button" class="botao sec pequeno" id="csv">Baixar série (CSV)</button> <button type="button" class="botao sec pequeno" id="json">Baixar resumo (JSON)</button></p>
+      </section>
+      <section data-painel="graficos" hidden>
+        <div class="grafico" id="g-sol"></div>
+        <div class="grafico" id="g-terra" style="margin-top:1rem"></div>
+        <div class="grafico" id="g-energia" style="margin-top:1rem"></div>
+        <div class="grafico" id="g-janelas" style="margin-top:1rem"></div>
+      </section>
+      <section data-painel="horizonte" hidden>
+        <p class="mini">Panorama de 360°: o relevo de cada local (área preenchida) e os caminhos do Sol e da Terra no intervalo. Quando o caminho fica abaixo do relevo, há sombra ou perda de linha de visada.</p>
+        <div class="grafico" id="g-horiz-a"></div>
+        <div class="grafico" id="g-horiz-b" style="margin-top:1rem"></div>
+      </section>
+      <section data-painel="ranking" hidden>
+        <p class="mini">Os 10 locais candidatos no mesmo intervalo e com os mesmos pesos. A nota (0–100) é relativa ao grupo: normaliza cada critério entre o pior e o melhor local e soma com os pesos escolhidos.</p>
+        <div class="tabela-rolagem"><table id="tab-ranking"></table></div>
+      </section>
+      <section data-painel="planejar" hidden>
+        <div class="grade g2">
+          <div class="cartao">
+            <h3>Melhores datas de início para o local A</h3>
+            <label for="busca-crit">Critério</label><select id="busca-crit"></select>
+            <label for="busca-dias">Buscar nos próximos (dias)</label><input type="number" id="busca-dias" value="120" min="7" max="720">
+            <p><button type="button" class="botao pequeno" id="buscar">Buscar janelas</button></p>
+            <div id="datas"></div>
+          </div>
+          <div class="cartao">
+            <h3>Atraso de missão</h3>
+            <p class="mini">Quanto muda a operação no local A se o pouso atrasar?</p>
+            <label for="atraso">Atraso: <output id="out-atraso"></output></label>
+            <input type="range" id="atraso" min="1" max="30" value="5">
+            <div id="atraso-res"></div>
+          </div>
+        </div>
+      </section>
+      <section data-painel="assistente" hidden>
+        <div class="info-box mini">Assistente baseado em regras: lê apenas os resultados calculados nesta página e não inventa dados. Não é um modelo de linguagem.</div>
+        <div class="sugestoes" id="sugestoes"></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form id="form-chat" class="duas" style="grid-template-columns:1fr auto"><input type="text" id="pergunta" placeholder="Pergunte, por exemplo: qual local tem a maior janela de comunicação?" aria-label="Pergunta"><button class="botao pequeno">Perguntar</button></form>
+      </section>
+
+      <div class="aviso-box mini" style="margin-top:1.5rem"><b>Limitações.</b> Os resultados são geométricos: consideram a posição real do Sol e da Terra (JPL Horizons) e o relevo LOLA, mas não incluem antenas, potência de transmissão, agenda da Deep Space Network, poeira, temperatura, degradação de painéis nem sombras de estruturas. Visibilidade da Terra ≠ enlace garantido; iluminação ≠ energia gerada. Pontos escolhidos livremente no mapa usam o MDE de 720 m (horizonte menos preciso); os 10 locais candidatos usam LOLA 40 m até 25 km e 240 m até 200 km. Veja <a href="metodo.html">Método</a> e <a href="dados.html">Dados e validação</a>.</div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
